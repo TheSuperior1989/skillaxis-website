@@ -75,7 +75,7 @@
   background: none;
   border: none;
   cursor: pointer;
-  font-family: 'Inter', sans-serif;
+  font-family: 'Inter', 'Inter Fallback', sans-serif;
   white-space: nowrap;
   line-height: 1;
 }

@@ -13,7 +13,7 @@
   border-radius: 50px;
   font-size: 0.9rem;
   font-weight: 600;
-  font-family: 'Inter', sans-serif;
+  font-family: 'Inter', 'Inter Fallback', sans-serif;
   box-shadow: 0 4px 20px rgba(37, 211, 102, 0.4);
   transition: transform 0.2s ease, box-shadow 0.2s ease;
   animation: wa-pulse 2.5s ease-in-out infinite;
