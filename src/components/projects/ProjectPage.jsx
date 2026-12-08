@@ -1,7 +1,8 @@
-import { Link, useParams, Navigate } from 'react-router-dom';
+import { Link, useParams } from 'react-router-dom';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faArrowLeft, faArrowRight } from '@fortawesome/free-solid-svg-icons';
 import SEO from '../common/SEO';
+import NotFoundPage from '../common/NotFoundPage';
 import ProjectVisual from '../common/ProjectVisual';
 import { VideoLoop, MediaFigure, MediaGrid } from '../common/Media';
 import { CtaSection } from '../common/ServiceBlocks';
@@ -33,7 +34,7 @@ const Lead = ({ project }) => {
 const ProjectPage = () => {
   const { id } = useParams();
   const project = getProject(id);
-  if (!project) return <Navigate to="/case-studies" replace />;
+  if (!project) return <NotFoundPage />;
 
   const idx = projects.findIndex((p) => p.id === id);
   const next = projects[(idx + 1) % projects.length];

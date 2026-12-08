@@ -1,10 +1,10 @@
 {
   "cleanUrls": true,
   "trailingSlash": false,
-  "rewrites": [
-    {
-      "source": "/(.*)",
-      "destination": "/index"
-    }
+  "redirects": [
+    { "source": "/quote", "destination": "/pricing", "permanent": true },
+    { "source": "/portfolio", "destination": "/case-studies", "permanent": true },
+    { "source": "/blog", "destination": "/case-studies", "permanent": true },
+    { "source": "/plant-visualisation", "destination": "/services", "permanent": false }
   ]
 }

@@ -4,7 +4,7 @@ const BASE_URL = 'https://www.skillaxisdynamics.co.za';
 // JPG, not SVG: WhatsApp, Facebook and LinkedIn do not render SVG link previews.
 const DEFAULT_IMAGE = `${BASE_URL}/og/skillaxis-og.jpg`;
 
-const SEO = ({ title, description, canonical, ogImage, schema }) => {
+const SEO = ({ title, description, canonical, ogImage, schema, noindex = false }) => {
   const fullTitle = title
     ? `${title} | SkillAxis Dynamics`
     : 'SkillAxis Dynamics | Engineering, CNC, Drawings and Workshop Software, Pretoria';
@@ -16,12 +16,13 @@ const SEO = ({ title, description, canonical, ogImage, schema }) => {
     <Head>
       <title>{fullTitle}</title>
       <meta name="description" content={description} />
-      <link rel="canonical" href={canonicalUrl} />
+      <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow'} />
+      {!noindex && <link rel="canonical" href={canonicalUrl} />}
 
       {/* Open Graph */}
       <meta property="og:title" content={fullTitle} />
       <meta property="og:description" content={description} />
-      <meta property="og:url" content={canonicalUrl} />
+      {!noindex && <meta property="og:url" content={canonicalUrl} />}
       <meta property="og:image" content={image} />
       <meta property="og:image:width" content="1200" />
       <meta property="og:image:height" content="630" />
