@@ -58,8 +58,8 @@ const Hero = () => {
   return (
     <>
       <SEO
-        title="Engineering, CNC, Drawings and Workshop Software | Pretoria"
-        description="SkillAxis Dynamics designs, draws, analyses, films, machines and builds the software for South African workshops and factories. Design packs, CNC conversions, custom machinery, workshop management software, MotorArmour motor protection and Google Ads. Fixed prices. Pretoria."
+        title="Engineering, CNC and Software, Pretoria"
+        description="SkillAxis Dynamics designs, draws, machines and builds the software for South African workshops and factories. CNC, CAD, machinery. Fixed prices. Pretoria."
         canonical="/"
         schema={{
           '@context': 'https://schema.org',

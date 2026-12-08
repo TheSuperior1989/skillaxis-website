@@ -32,8 +32,8 @@ const faqs = [
 const AutomationRetrofitsPage = () => (
   <div className="service-page">
     <SEO
-      title="Machine Controls and Retrofits | Drives, Tool Changers, Lead Screws | Pretoria"
-      description="Upgrade the controls on machine tools and workshop equipment: servo and stepper drives, spindle control, automatic tool changers, electronic lead screws and control panel layouts. From R15,000. Pretoria."
+      title="Machine Control Retrofits, Pretoria"
+      description="Upgrade machine controls: servo and stepper drives, spindle control, tool changers, electronic lead screws and control panels. From R15,000. Pretoria."
       canonical="/automation-retrofits"
       schema={[
         faqSchemaFrom(faqs),

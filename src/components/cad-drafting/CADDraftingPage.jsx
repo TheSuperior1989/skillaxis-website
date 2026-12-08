@@ -64,8 +64,8 @@ const faqs = [
 const CADDraftingPage = () => (
   <div className="service-page">
     <SEO
-      title="CAD Drawings, Plant Layouts and Patent Drawing Sets | South Africa"
-      description="Manufacturing drawings, BOMs, 3D factory layouts, patent drawing sets and reverse engineering from sketches, photos or parts. Models, drawings and BOMs that fit together the first time, checked part by part. From R3,500. SkillAxis Dynamics, Pretoria."
+      title="CAD Drawings, Plant Layouts, Pretoria"
+      description="Manufacturing drawings, BOMs, 3D factory layouts, patent drawing sets and reverse engineering from sketches, photos or parts. From R3,500. Pretoria."
       canonical="/cad-design-drafting"
       schema={[
         faqSchemaFrom(faqs),

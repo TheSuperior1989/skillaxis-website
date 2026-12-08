@@ -38,8 +38,8 @@ const faqs = [
 const CNCConversionsPage = () => (
   <div className="service-page">
     <SEO
-      title="CNC Mill and Lathe Conversions and G-code Programming | Pretoria, South Africa"
-      description="Convert a manual mill or lathe to CNC, add a tool changer, or get production parts programmed. A R132,500 lathe conversion delivered under a written agreement, and production programs written remotely at a fixed price. Pretoria, nationwide."
+      title="CNC Lathe and Mill Conversion, Pretoria"
+      description="Convert a manual mill or lathe to CNC, add a tool changer or get production parts programmed remotely. Fixed price in writing. Pretoria, nationwide."
       canonical="/cnc-conversions"
       schema={[
         faqSchemaFrom(faqs),

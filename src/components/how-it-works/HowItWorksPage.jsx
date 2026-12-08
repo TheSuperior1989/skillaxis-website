@@ -23,8 +23,8 @@ const faqs = [
 const HowItWorksPage = () => (
   <div className="service-page">
     <SEO
-      title="How a Project Runs | From First Message to Handover"
-      description="What to expect when you work with SkillAxis Dynamics: send a photo, get a fixed price in writing, see the design modelled and checked before anything is built, then build, install and hand over. What you get at each stage and when you pay."
+      title="How a Project Runs, Quote to Handover"
+      description="How a project runs: send a photo, get a fixed price in writing, see the design checked before anything is built, then build, install and hand over."
       canonical="/how-it-works"
       schema={faqSchemaFrom(faqs)}
     />

@@ -47,8 +47,8 @@ const faqs = [
 const MotorArmourPage = () => (
   <div className="service-page">
     <SEO
-      title="MotorArmour™ Motor Protection for Wash-Down and Wet Environments"
-      description="Electric motors failing in wet or wash-down areas? MotorArmour is a motor protection treatment by SkillAxis Dynamics. Every motor tested, certified and tracked by serial number. From pilot to repeat orders with a national industrial distributor."
+      title="MotorArmour™ Wash-Down Motor Protection"
+      description="Electric motors failing in wet or wash-down areas? MotorArmour is a motor protection treatment. Every motor tested, certified and tracked by serial number."
       canonical="/motorarmour"
       schema={[
         faqSchemaFrom(faqs),

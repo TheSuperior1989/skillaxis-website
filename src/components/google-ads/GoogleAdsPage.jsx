@@ -22,8 +22,8 @@ const faqs = [
 const GoogleAdsPage = () => (
   <div className="service-page">
     <SEO
-      title="Google Ads Management for Workshops and Industrial Businesses | From R4,400/month"
-      description="Google Ads for trade, workshop and industrial businesses in South Africa: one keyword per ad group, a landing page per keyword, tracking on calls, WhatsApp and forms, a daily budget pacer and a monthly report. 82 leads at R31.69 each for a parts distributor. SkillAxis Dynamics."
+      title="Google Ads for Workshops, South Africa"
+      description="Google Ads for trade, workshop and industrial businesses in South Africa, from R4,400/month. 82 leads at R31.69 each for a parts distributor."
       canonical="/google-ads"
       schema={[
         faqSchemaFrom(faqs),

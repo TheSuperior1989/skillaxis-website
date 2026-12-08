@@ -35,8 +35,8 @@ const specs = [
 const CT12ProductPage = () => (
   <div className="service-page">
     <SEO
-      title="CT12-420 Chain Tensioner with Replaceable Shoe | SkillAxis Products"
-      description="A spring-loaded roller-chain tensioner for 08B, 10B and 12B chain with a wear shoe you change in two screws, so you stop replacing the whole tensioner. 420 N, standard 67 x 87 mm footprint, designed and made in South Africa by SkillAxis Dynamics."
+      title="CT12-420 Chain Tensioner, South Africa"
+      description="A spring-loaded tensioner for 08B, 10B and 12B roller chain with a wear shoe you change in two screws. 420 N, 67 x 87 mm footprint. Made in South Africa."
       canonical="/products/ct12-420"
       schema={[
         faqSchemaFrom(faqs),

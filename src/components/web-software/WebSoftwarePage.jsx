@@ -39,8 +39,8 @@ const faqs = [
 const WebSoftwarePage = () => (
   <div className="service-page">
     <SEO
-      title="Websites and Business Software | From R1,500 | Pretoria, South Africa"
-      description="Business websites from R1,500, and custom software for inventory, job cards, bookings, quotes and invoices. Systems we built run real South African businesses every day. SkillAxis Dynamics, Pretoria."
+      title="Websites, Business Software, Pretoria"
+      description="Business websites from R1,500 and custom software for inventory, job cards, bookings, quotes and invoices, running real South African businesses. Pretoria."
       canonical="/web-software-engineering"
       schema={[
         faqSchemaFrom(faqs),

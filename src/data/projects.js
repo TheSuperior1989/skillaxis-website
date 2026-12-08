@@ -1,11 +1,15 @@
 // Real SkillAxis projects only. Clients are never named on the site (confidentiality); describe them by industry.
 // Numbers must come from project records: reports, app docs, certificates or job systems.
 // `media` points at anonymised renders, films and photos in public/media (see src/data/media.js).
+// `seoTitle` (39 characters at most, the site name is added to it) and `seoDescription` (155 at most) are the search result
+// title and description of the project page. Write them only from that project's own text and numbers.
 import { packs, software, turbo, motorarmour as ma, controls, toolchanger, cam, zd30, bloomforge, electronics } from './media';
 
 export const projects = [
   {
     id: 'workshop-app',
+    seoTitle: 'Workshop System for a Turbo Workshop',
+    seoDescription: 'A workshop system for a turbocharger repair workshop, used every working day: more than 3,300 job cards logged, over 20 users, about 300 new jobs a month.',
     media: { hero: software.promoMuted, gallery: [software.jobCards, software.inventory, software.warranty] },
     category: 'Software',
     visual: 'app',
@@ -21,6 +25,8 @@ export const projects = [
   },
   {
     id: 'inventory',
+    seoTitle: 'Inventory and Invoicing for Turbo Parts',
+    seoDescription: 'Parts catalogue, quotes, invoices, statements and debtor ageing for a turbo parts distributor, with offline mode. Live and in daily use at the counter.',
     category: 'Software',
     visual: 'inventory',
     tag: 'Inventory and accounts',
@@ -35,6 +41,8 @@ export const projects = [
   },
   {
     id: 'parts-catalogue',
+    seoTitle: 'Online Turbo Parts Catalogue',
+    seoDescription: 'A public catalogue of 2,270 turbo parts, searchable by part number, vehicle make, manufacturer and family, with quote requests by email.',
     category: 'Software',
     visual: 'inventory',
     tag: 'Catalogue website',
@@ -49,6 +57,8 @@ export const projects = [
   },
   {
     id: 'ads',
+    seoTitle: 'Google Ads: 82 Leads at R31.69 Each',
+    seoDescription: 'September 2026: 82 leads from R2,598.76 of Google Ads spend for a turbo parts distributor, R31.69 per lead, finishing under the R3,000 ceiling.',
     category: 'Marketing',
     visual: 'ads',
     tag: 'Google Ads',
@@ -63,6 +73,8 @@ export const projects = [
   },
   {
     id: 'ads-workshop',
+    seoTitle: 'Google Ads: Cost per Lead Halved',
+    seoDescription: 'A rebuilt website and a tightened Google Ads campaign for a turbo workshop: 54 genuine leads at R31.97 each, down from R61.37 the month before.',
     category: 'Marketing',
     visual: 'ads',
     tag: 'Website + Google Ads',
@@ -77,6 +89,8 @@ export const projects = [
   },
   {
     id: 'motorarmour',
+    seoTitle: 'MotorArmour Wash-Down Motor Case Study',
+    seoDescription: 'Motors on a food processing line were replaced every one to two weeks because of daily wash-down. MotorArmour pilot motors tested at more than 2,000 MΩ.',
     media: { hero: ma.installed, gallery: [ma.treated, ma.dispatch, ma.certificate] },
     category: 'Engineering',
     visual: 'motor',
@@ -92,6 +106,8 @@ export const projects = [
   },
   {
     id: 'programme-system',
+    seoTitle: 'Project Control System for a Contractor',
+    seoDescription: 'A web command centre for an industrial contractor readying a factory for production: programme by zone, drawing sign-off, reports and a morning briefing.',
     category: 'Software',
     visual: 'programme',
     tag: 'Project control system',
@@ -106,6 +122,8 @@ export const projects = [
   },
   {
     id: 'atc12-tool-changer',
+    seoTitle: 'ATC-12 Lathe Automatic Tool Changer',
+    seoDescription: 'A twelve-position automatic tool changer for a CNC lathe, from concept to working prototype in-house: design, drawings, CAM, electronics and firmware.',
     category: 'Engineering',
     visual: 'cnc',
     tag: 'Own design',
@@ -121,6 +139,8 @@ export const projects = [
   },
   {
     id: 'machine-electronics',
+    seoTitle: 'Machine Controllers Built In-House',
+    seoDescription: 'Four working controllers on one family of boards: tool changer, electronic lead screw, balancer and environment controller. Circuits, PCB, firmware.',
     category: 'Engineering',
     visual: 'cnc',
     tag: 'Controls and electronics',
@@ -136,6 +156,8 @@ export const projects = [
   },
   {
     id: 'zd30-animation',
+    seoTitle: 'VNT Turbocharger Explainer Animation',
+    seoDescription: 'A 60 second explainer film of a Nissan ZD30 VNT turbocharger, made from our own 3D model: glass housings, air and exhaust flows, nozzle vanes, oil circuit.',
     category: 'Engineering',
     visual: 'cnc',
     tag: 'Explainer animation',
@@ -151,6 +173,8 @@ export const projects = [
   },
   {
     id: 'bloomforge',
+    seoTitle: 'Bloomforge Five-Mode Smart Hearth',
+    seoDescription: 'A motorised five-mode outdoor hearth, from feasibility study to a 135-page build guide: 113 parts, 1,270 fasteners and zero clashes, produced in four days.',
     category: 'Engineering',
     visual: 'drawing',
     tag: 'Product concept',
@@ -166,6 +190,8 @@ export const projects = [
   },
   {
     id: 'food-equipment',
+    seoTitle: 'Food Factory Trays, Racks and Trolleys',
+    seoDescription: 'Stainless blast-freezer trays, racking and trolleys for a new food factory: 27 drawings, 15 flat patterns, bills of material and a costing in three days.',
     category: 'Engineering',
     visual: 'drawing',
     tag: 'Design pack',
@@ -181,6 +207,8 @@ export const projects = [
   },
   {
     id: 'piping',
+    seoTitle: 'Engine Pipework for Rail Machinery',
+    seoDescription: 'Intake and exhaust pipework for a heavy diesel engine in rail maintenance machinery: pipe-run bills of materials and step-by-step assembly instructions.',
     category: 'Engineering',
     visual: 'drawing',
     tag: 'Assembly drawings',
@@ -195,6 +223,8 @@ export const projects = [
   },
   {
     id: 'patent',
+    seoTitle: 'Prototype to Patent Drawing Set',
+    seoDescription: 'A garage prototype of a wheel-chock mechanism for mining vehicles, modelled, reviewed and redesigned: a 36-page drawing package and draft patent figures.',
     media: { hero: controls.boxBuild, gallery: [controls.boxLidOff, controls.schematic] },
     category: 'Engineering',
     visual: 'drawing',
@@ -210,6 +240,8 @@ export const projects = [
   },
   {
     id: 'cnc-lathe',
+    seoTitle: 'Manual Lathe to CNC Conversion',
+    seoDescription: 'A manual lathe converted to a CNC production machine for R132,500, with 0.01 mm positioning and the G-code for the production parts. Written agreement.',
     category: 'Engineering',
     visual: 'cnc',
     tag: 'CNC conversion',
@@ -224,6 +256,8 @@ export const projects = [
   },
   {
     id: 'cnc-builds',
+    seoTitle: 'CNC Mill and Lathe Built and Programmed',
+    seoDescription: 'A mill and a lathe converted to CNC for a Pretoria turbomachinery workshop, with a tool changer, an electronic lead screw and hundreds of programs.',
     media: { hero: turbo.cutaway, gallery: [turbo.belowOpen, turbo.actuatorCutaway] },
     category: 'Engineering',
     visual: 'cnc',
@@ -239,6 +273,8 @@ export const projects = [
   },
   {
     id: 'booking',
+    seoTitle: 'Booking and Invoicing for Beach Houses',
+    seoDescription: 'A booking website and admin system for beachfront holiday houses in Mozambique: quotes that convert to invoices, deposits, PDF documents, a guest database.',
     category: 'Software',
     visual: 'booking',
     tag: 'Booking and admin',
@@ -253,6 +289,8 @@ export const projects = [
   },
   {
     id: 'freight-site',
+    seoTitle: 'Website for a Road Freight Company',
+    seoDescription: 'A company website for a cross-border road freight business: fleet and cargo sections, downloadable documents, and rate-request and contact forms.',
     category: 'Software',
     visual: 'website',
     tag: 'Company website',
@@ -267,6 +305,8 @@ export const projects = [
   },
   {
     id: 'agri-brand',
+    seoTitle: 'Agricultural Tools Brand and Website',
+    seoDescription: 'Logo redraw, stationery, brand guide, product-code system and a single-page product website for a supplier of farm picking and pruning equipment.',
     category: 'Branding',
     visual: 'brand',
     tag: 'Brand + website',
@@ -281,6 +321,8 @@ export const projects = [
   },
   {
     id: 'brands',
+    seoTitle: 'Logos and Promo Videos for Small Firms',
+    seoDescription: 'Seven brand projects for small businesses: logos, business cards, a company profile and promo videos, as finished files for print, web and social media.',
     category: 'Branding',
     visual: 'brand',
     tag: 'Brand identities',

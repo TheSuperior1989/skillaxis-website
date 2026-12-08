@@ -99,8 +99,8 @@ const services = [
 const ServicesPage = () => (
   <div className="service-page">
     <SEO
-      title="Engineering, CNC, Drawings and Software Services | Pretoria"
-      description="Workshop management software, MotorArmour motor protection, CAD and plant drawings, CNC conversions and programming, custom machinery, machine controls, websites and Google Ads. Fixed prices. SkillAxis Dynamics, Pretoria."
+      title="CNC, CAD, Software Services, Pretoria"
+      description="CAD and plant drawings, CNC conversions, custom machinery, machine controls, workshop software, websites and Google Ads. Fixed prices. Pretoria."
       canonical="/services"
       schema={{
         '@context': 'https://schema.org',

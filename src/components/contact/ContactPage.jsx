@@ -83,8 +83,8 @@ const ContactPage = () => {
   return (
     <div className="service-page">
       <SEO
-        title="Contact SkillAxis Dynamics | Get a Fixed-Price Quote | Pretoria"
-        description="Send SkillAxis Dynamics your drawing, CNC, machinery, workshop software, MotorArmour or Google Ads enquiry. WhatsApp 078 296 4786 or use the form. Fixed prices. Pretoria, South Africa."
+        title="Contact: Fixed-Price Quotes, Pretoria"
+        description="Send your drawing, CNC, machinery, workshop software, MotorArmour or Google Ads enquiry. WhatsApp 078 296 4786 or use the form. Fixed prices. Pretoria."
         canonical="/contact"
         schema={{
           '@context': 'https://schema.org',

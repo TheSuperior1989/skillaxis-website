@@ -18,8 +18,8 @@ const CaseStudiesPage = () => {
   return (
     <div className="service-page">
       <SEO
-        title="Projects and Case Studies | Real Engineering and Software Work"
-        description="Real SkillAxis Dynamics projects: workshop software with 3,300+ job cards, MotorArmour motor protection, CNC conversions, plant layouts, pipework and patent drawings, inventory and booking systems, and Google Ads at about R32 per lead."
+        title="Engineering and Software Case Studies"
+        description="Real projects: workshop software with 3,300+ job cards, MotorArmour motor protection, CNC conversions, plant layouts, patent drawings and Google Ads."
         canonical="/case-studies"
         schema={{
           '@context': 'https://schema.org',

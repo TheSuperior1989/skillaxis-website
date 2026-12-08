@@ -43,8 +43,8 @@ const faqs = [
 const CustomMachineryPage = () => (
   <div className="service-page">
     <SEO
-      title="Custom Machinery and Equipment Design | Jigs, Fixtures, Process Equipment | South Africa"
-      description="Custom machines, jigs, fixtures, test benches, racking, trolleys and food processing equipment, designed and built in South Africa. Fixed prices with design and manufacturing as separate lines. SkillAxis Dynamics, Pretoria."
+      title="Custom Machinery Design, South Africa"
+      description="Custom machines, jigs, fixtures, test benches, racking, trolleys and food processing equipment, designed and built in South Africa. Fixed prices. Pretoria."
       canonical="/custom-machinery-design"
       schema={[
         faqSchemaFrom(faqs),

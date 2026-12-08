@@ -51,8 +51,8 @@ const faqs = [
 const WorkshopSoftwarePage = () => (
   <div className="service-page">
     <SEO
-      title="Workshop Management System for South African Workshops | Job Cards and Inventory"
-      description="Job cards, live workshop board, customer history, parts inventory and offline support. A proven workshop management system running daily in a Pretoria turbo workshop. R15,000 setup + R2,500/month."
+      title="Workshop Management System South Africa"
+      description="Job cards, workshop board, customer history, parts inventory and offline support, running daily in a Pretoria turbo workshop. R15,000 setup + R2,500/month."
       canonical="/workshop-software"
       schema={[
         faqSchemaFrom(faqs),

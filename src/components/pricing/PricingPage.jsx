@@ -6,8 +6,8 @@ import './PricingPage.css';
 const PricingPage = () => (
   <div className="service-page">
     <SEO
-      title="Pricing | Engineering, CNC, Drawings, Software and Google Ads"
-      description="Published starting prices for workshop software, CAD drawings, CNC conversions, custom machinery, websites and Google Ads. Fixed prices, never hourly. SkillAxis Dynamics, Pretoria."
+      title="Prices: CNC, CAD and Software, Pretoria"
+      description="Starting prices for workshop software, CAD drawings, CNC conversions, custom machinery, websites and Google Ads. Fixed prices, never hourly. Pretoria."
       canonical="/pricing"
       schema={{
         '@context': 'https://schema.org',

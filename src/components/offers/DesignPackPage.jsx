@@ -23,8 +23,8 @@ const faqs = [
 const DesignPackPage = () => (
   <div className="service-page">
     <SEO
-      title="Design Pack: Model, Drawings, BOM, Costing and Film"
-      description="A complete engineering design pack: parametric 3D model, drawings, DXF flat patterns, bill of materials, costing, datasheet, renders and a how-it-works film. Checked part by part. From R18,000. SkillAxis Dynamics, Pretoria."
+      title="Design Pack: Model, Drawings, BOM, Film"
+      description="An engineering design pack: 3D model, drawings, DXF flat patterns, bill of materials, costing, datasheet, renders and a film. From R18,000. Pretoria."
       canonical="/design-pack"
       schema={[
         faqSchemaFrom(faqs),

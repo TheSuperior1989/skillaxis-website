@@ -44,8 +44,8 @@ const ProjectPage = () => {
   return (
     <div className="service-page">
       <SEO
-        title={`${project.title} | Project`}
-        description={`${project.problem} ${project.result}`.slice(0, 300)}
+        title={project.seoTitle}
+        description={project.seoDescription}
         canonical={`/projects/${project.id}`}
         ogImage={project.media?.hero?.poster || project.media?.hero?.src ? `https://www.skillaxisdynamics.co.za${project.media.hero.poster || project.media.hero.src}` : undefined}
         schema={{

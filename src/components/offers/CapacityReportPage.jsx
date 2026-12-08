@@ -22,8 +22,8 @@ const faqs = [
 const CapacityReportPage = () => (
   <div className="service-page">
     <SEO
-      title="Machine Capacity Report: Is Your Press Really 100 t? | FEA Stress Report"
-      description="A fixed-price engineering report that rates your press, jig, stand, lifting beam or frame from photos and a measurement sheet: 3D model, hand calculations, finite-element stress check, safe load, relief-valve setting and what to change. Preliminary report first, re-issue on measured values. From R12,000. SkillAxis Dynamics."
+      title="Machine Capacity and FEA Stress Report"
+      description="A fixed-price report that rates your press, jig, stand or frame: 3D model, hand calculations, finite-element stress check and safe load. From R12,000."
       canonical="/machine-capacity-report"
       schema={[
         faqSchemaFrom(faqs),
