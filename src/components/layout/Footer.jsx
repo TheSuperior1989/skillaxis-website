@@ -41,6 +41,7 @@ const Footer = () => {
             <li><Link to="/automation-retrofits">Machine Controls</Link></li>
             <li><Link to="/web-software-engineering">Websites & Software</Link></li>
             <li><Link to="/google-ads">Google Ads</Link></li>
+            <li><Link to="/website-audit">Website Audits</Link></li>
           </ul>
         </div>
 

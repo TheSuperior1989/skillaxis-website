@@ -11,6 +11,7 @@ import CADDraftingPage from './components/cad-drafting/CADDraftingPage';
 import CustomMachineryPage from './components/custom-machinery/CustomMachineryPage';
 import WebSoftwarePage from './components/web-software/WebSoftwarePage';
 import GoogleAdsPage from './components/google-ads/GoogleAdsPage';
+import WebsiteAuditPage from './components/website-audit/WebsiteAuditPage';
 import CaseStudiesPage from './components/case-studies/CaseStudiesPage';
 import PricingPage from './components/pricing/PricingPage';
 import ThankYouPage from './components/thank-you/ThankYouPage';
@@ -40,6 +41,7 @@ export const routes = [
       { path: 'custom-machinery-design', element: <CustomMachineryPage /> },
       { path: 'web-software-engineering', element: <WebSoftwarePage /> },
       { path: 'google-ads', element: <GoogleAdsPage /> },
+      { path: 'website-audit', element: <WebsiteAuditPage /> },
       { path: 'workshop-software', element: <WorkshopSoftwarePage /> },
       { path: 'motorarmour', element: <MotorArmourPage /> },
       { path: 'case-studies', element: <CaseStudiesPage /> },

@@ -24,6 +24,7 @@ const SERVICE_OPTIONS = [
   'Machine Controls and Retrofits',
   'Website or Business Software',
   'Google Ads',
+  'Website Audit Report',
   'Graphic Design',
   'Not sure yet',
 ];

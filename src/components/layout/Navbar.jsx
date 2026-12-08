@@ -16,6 +16,7 @@ const services = [
   { label: 'Machine Controls & Retrofits', path: '/automation-retrofits' },
   { label: 'Websites & Software', path: '/web-software-engineering', divider: true },
   { label: 'Google Ads', path: '/google-ads' },
+  { label: 'Website SEO, GEO & AEO Audits', path: '/website-audit' },
   { label: 'All services and prices', path: '/services', divider: true },
 ];
 

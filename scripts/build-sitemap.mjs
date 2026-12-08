@@ -18,6 +18,7 @@ const pages = [
   ['/automation-retrofits', 0.7, 'monthly'],
   ['/web-software-engineering', 0.8, 'monthly'],
   ['/google-ads', 0.8, 'monthly'],
+  ['/website-audit', 0.8, 'monthly'],
   ['/how-it-works', 0.8, 'monthly'],
   ['/services', 0.7, 'monthly'],
   ['/pricing', 0.8, 'monthly'],

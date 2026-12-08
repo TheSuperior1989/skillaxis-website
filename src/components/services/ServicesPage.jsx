@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import SEO from '../common/SEO';
+import { WEBSITE_AUDIT_PRICE } from '../../data/pricing';
 import './ServicesPage.css';
 
 const services = [
@@ -86,6 +87,13 @@ const services = [
     description: 'Search campaigns, landing pages, lead tracking and monthly clean-ups. 82 leads in a month at R31.69 each for a parts distributor.',
     from: 'From R4,400/month',
     link: '/google-ads',
+  },
+  {
+    tag: 'Digital',
+    title: 'Website SEO, GEO & AEO Audit Reports',
+    description: 'A fixed-price written report that scores your website out of 30, with 55 signals checked, the evidence quoted from your own pages and a priority list of what to fix.',
+    from: WEBSITE_AUDIT_PRICE,
+    link: '/website-audit',
   },
   {
     tag: 'Digital',

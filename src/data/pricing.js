@@ -4,6 +4,10 @@
 // lathe conversion R132,500 (Nov 2024), design packs quoted at R45,000, workshop
 // software licence R2,000 to R2,500 a month, Google Ads management R1,400 a month.
 
+// The one place the website audit price is written. Confirmed by Tiaan on 8 Dec 2026 ("Yes, R2,500").
+// public/llms.txt is a hand copy: change it there too.
+export const WEBSITE_AUDIT_PRICE = 'From R2,500 per website';
+
 export const pricing = [
   {
     id: 'design-pack',
@@ -148,6 +152,16 @@ export const pricing = [
       { label: 'Large', price: 'R13,000/month', desc: 'R10,000 ad spend + R3,000 management. R1,500 once-off setup' },
     ],
     factors: ['Ad spend goes straight to Google with no mark-up', 'Number of services and areas targeted', 'Landing pages needed', 'A daily budget pacer keeps spend under your ceiling'],
+  },
+  {
+    id: 'website-audit',
+    service: 'Website SEO, GEO and AEO Audit Reports',
+    link: '/website-audit',
+    from: WEBSITE_AUDIT_PRICE,
+    tiers: [
+      { label: 'Audit report', price: WEBSITE_AUDIT_PRICE, desc: 'Every page read as the server sends it, 55 signals checked, scores out of 30 for SEO, GEO and AEO, and a priority list. Delivered as PDF and Word.' },
+    ],
+    factors: ['Doing the fixes is quoted separately', 'A re-audit after the fixes uses the same rubric, so the scores compare row for row'],
   },
   {
     id: 'brand',

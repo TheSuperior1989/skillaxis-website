@@ -9,7 +9,9 @@ import {
   faShieldAlt,
   faChartLine,
   faClipboardList,
+  faMagnifyingGlassChart,
 } from '@fortawesome/free-solid-svg-icons';
+import { WEBSITE_AUDIT_PRICE } from '../../data/pricing';
 import './ServicesOverview.css';
 
 const services = [
@@ -114,6 +116,15 @@ const services = [
     description: 'Campaigns, landing pages and lead tracking, with a daily budget pacer and monthly reports. One client campaign brought in 82 leads last month at R31.69 each.',
     price: 'From R4,400/month',
     link: '/google-ads',
+  },
+  {
+    id: 'website-audit',
+    icon: faMagnifyingGlassChart,
+    problem: 'Website up, but nobody finds it?',
+    title: 'Website SEO, GEO & AEO Audits',
+    description: 'A written report that scores your site out of 30 for search results and answer engines, with the evidence from your own pages and a list of what to fix first.',
+    price: WEBSITE_AUDIT_PRICE,
+    link: '/website-audit',
   },
 ];
 
