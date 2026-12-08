@@ -65,7 +65,7 @@ const Navbar = () => {
     <nav className={`navbar ${scrolled ? 'scrolled' : ''}`}>
       <div className="navbar-container">
         <Link to="/" className="navbar-logo">
-          <img src={skillAxisLogo} alt="SkillAxis Dynamics" className="logo-image" />
+          <img src={skillAxisLogo} alt="SkillAxis Dynamics" className="logo-image" width="97" height="36" />
         </Link>
 
         <button type="button" className="menu-icon" onClick={toggleMenu} aria-label="Toggle menu" aria-expanded={isOpen}>
