@@ -1,0 +1,45 @@
+# SkillAxis Dynamics
+
+> SkillAxis Dynamics (Pty) Ltd is an engineering and software company in Pretoria, South Africa. The team designs, draws, analyses, films, machines and builds the software for workshops, factories and technical businesses, at fixed prices quoted in writing.
+
+Contact: WhatsApp 078 296 4786 (+27 78 296 4786) or info@skillaxisdynamics.co.za. Drawings, CAM programming, software and Google Ads are done remotely for clients anywhere in South Africa; machine and installation work is done on site. All prices are in South African rand and are starting prices; every job gets a fixed price in writing.
+
+## Services
+
+- [Design Pack](https://www.skillaxisdynamics.co.za/design-pack): A complete engineering design pack: 3D model, drawings, DXF flat patterns, bill of materials, costing, datasheet, renders and a how-it-works film. From R18,000.
+- [Machine Capacity and Stress Reports](https://www.skillaxisdynamics.co.za/machine-capacity-report): A fixed-price report that rates a press, jig, stand, lifting beam or frame from photos and a measurement sheet: 3D model, hand calculations, finite-element stress check and safe load. From R12,000.
+- [CAD Drawings, Plant Layouts and Patent Drawing Sets](https://www.skillaxisdynamics.co.za/cad-design-drafting): Manufacturing drawings, BOMs, 3D factory layouts, patent drawing sets and reverse engineering from sketches, photos or parts. From R3,500.
+- [CNC Conversions and G-code Programming](https://www.skillaxisdynamics.co.za/cnc-conversions): Manual mills and lathes converted to CNC, tool changers fitted and production parts programmed, on site or remotely. From R25,000; production programs R550 each.
+- [Custom Machinery and Equipment Design](https://www.skillaxisdynamics.co.za/custom-machinery-design): Custom machines, jigs, fixtures, test benches, racking, trolleys and food processing equipment, designed and built in South Africa. Fixed quote.
+- [Machine Controls and Retrofits](https://www.skillaxisdynamics.co.za/automation-retrofits): Servo and stepper drives, spindle control, automatic tool changers, electronic lead screws and control panel layouts for machine tools and workshop equipment. From R15,000.
+- [Websites and Business Software](https://www.skillaxisdynamics.co.za/web-software-engineering): Business websites and custom software for inventory, job cards, bookings, quotes and invoices. From R1,500.
+- [Google Ads Management](https://www.skillaxisdynamics.co.za/google-ads): Google Ads for trade, workshop and industrial businesses in South Africa, with landing pages, lead tracking, budget pacing and a monthly report. R4,400/month.
+
+## Products
+
+- [Workshop Management System](https://www.skillaxisdynamics.co.za/workshop-software): Job cards, live workshop board, customer history, parts inventory and offline support, running daily in a Pretoria turbo workshop. R15,000 setup + R2,500/month.
+- [MotorArmour Motor Protection](https://www.skillaxisdynamics.co.za/motorarmour): A protection treatment for electric motors in wet and wash-down environments. Every motor is tested, certified and tracked by serial number. From R8,500 per motor.
+- [CT12-420 Chain Tensioner](https://www.skillaxisdynamics.co.za/products/ct12-420): A spring-loaded roller-chain tensioner for 08B, 10B and 12B chain with a wear shoe that changes in two screws. 420 N, 67 x 87 mm footprint, designed and made in South Africa. R1,650.
+
+## Company
+
+- [Home](https://www.skillaxisdynamics.co.za/): What the company does, proof figures and answers to common questions.
+- [All services](https://www.skillaxisdynamics.co.za/services): Every service and product on one page with its starting price.
+- [Pricing](https://www.skillaxisdynamics.co.za/pricing): Published starting prices for every service. Fixed prices, never hourly.
+- [How a project runs](https://www.skillaxisdynamics.co.za/how-it-works): The six stages from first message to handover, what you get at each stage and when you pay.
+- [Projects and case studies](https://www.skillaxisdynamics.co.za/case-studies): 20 real projects with figures. Clients are described by industry, not named.
+- [About](https://www.skillaxisdynamics.co.za/about): How the company started in a working turbocharger workshop, who does what and the rules it works by.
+- [Contact](https://www.skillaxisdynamics.co.za/contact): Enquiry form, WhatsApp, phone and email.
+
+## Selected projects
+
+- [Workshop Management System for a turbocharger repair workshop](https://www.skillaxisdynamics.co.za/projects/workshop-app): More than 3,300 job cards logged, over 20 users, around 300 new jobs added every month.
+- [Electric motors protected for high-pressure wash-down](https://www.skillaxisdynamics.co.za/projects/motorarmour): Pilot motors tested at more than 2,000 megohm; the pilot turned into repeat orders and a programme of about 1,100 motors.
+- [Manual lathe converted to CNC, plus the production programs](https://www.skillaxisdynamics.co.za/projects/cnc-lathe): A R132,500 conversion with 0.01 mm positioning, delivered under a written agreement.
+- [ATC-12: a twelve-position automatic tool changer for a CNC lathe](https://www.skillaxisdynamics.co.za/projects/atc12-tool-changer): Own design, from concept to working prototype in-house.
+- [Stainless trays, racking and trolleys for a food factory](https://www.skillaxisdynamics.co.za/projects/food-equipment): 27 drawings, 15 flat patterns and a costing, from brief to a quotable package in three days.
+- [82 leads in a month for a turbo parts distributor](https://www.skillaxisdynamics.co.za/projects/ads): September 2026: 82 leads from R2,598.76 of Google Ads spend, R31.69 per lead.
+
+## Optional
+
+- [Sitemap](https://www.skillaxisdynamics.co.za/sitemap.xml): Every page on the site.
