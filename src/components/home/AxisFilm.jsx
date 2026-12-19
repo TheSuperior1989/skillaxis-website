@@ -15,7 +15,17 @@ const N = axis.frames;
 const LEAD = 0.04;
 const TAIL = 0.05;
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
-const frameOf = (p) => clamp((p - LEAD) / (1 - LEAD - TAIL)) * (N - 1);
+// The film opens on black, so at the top of the page the picture rests on REST: the stylus over the lit origin
+// mark. Scrolling picks the film up from there; the frames before it are never shown.
+const REST = 14;
+// The last shot: the logo lies across LOGO_WIDTH of the frame's width (wide frames d, tall frames m) and should
+// fill no more than LOGO_FIT of the screen's width. The camera settles into that shot between these two frames.
+const LOGO_WIDTH = { d: 0.45, m: 0.8 };
+const LOGO_FIT = 0.9;
+const LOGO_IN = 184;
+const LOGO_FULL = 200;
+const FILM_INK = '#03040a';
+const frameOf = (p) => Math.max(REST, clamp((p - LEAD) / (1 - LEAD - TAIL)) * (N - 1));
 const progressOfFrame = (f) => LEAD + (f / (N - 1)) * (1 - LEAD - TAIL);
 const span = (p, a, b) => clamp((p - a) / (b - a));
 const ease = (t) => 1 - (1 - t) ** 3;
@@ -135,15 +145,23 @@ const AxisFilm = ({ children }) => {
       }
     };
 
-    // cover: fill the box, crop the overflow evenly
-    const draw = (img) => {
+    // cover: fill the box, crop the overflow evenly. On a tall phone screen the crop would cut the ends off the
+    // logo in the last shot, so from LOGO_IN to LOGO_FULL the picture eases back until the logo fits the width
+    // (the frame's own top and bottom are near black there, so the ink fill above and below does not show).
+    const draw = (img, i) => {
       const cw = cv.width;
       const ch = cv.height;
-      const s = Math.max(cw / img.width, ch / img.height);
-      const sw = cw / s;
-      const sh = ch / s;
+      const cover = Math.max(cw / img.width, ch / img.height);
+      const fit = (LOGO_FIT * cw) / (LOGO_WIDTH[set] * img.width);
+      const s = fit < cover ? cover + (fit - cover) * ease(span(i, LOGO_IN, LOGO_FULL)) : cover;
+      const dw = img.width * s;
+      const dh = img.height * s;
       ctx.imageSmoothingQuality = 'high';
-      ctx.drawImage(img, (img.width - sw) / 2, (img.height - sh) / 2, sw, sh, 0, 0, cw, ch);
+      if (dw < cw || dh < ch) {
+        ctx.fillStyle = FILM_INK;
+        ctx.fillRect(0, 0, cw, ch);
+      }
+      ctx.drawImage(img, (cw - dw) / 2, (ch - dh) / 2, dw, dh);
     };
 
     const setBeat = (id) => {
@@ -204,14 +222,14 @@ const AxisFilm = ({ children }) => {
         store.focus(i, set === 'd' ? 9 : 7);
         const best = store.nearest(i);
         if (best && best.index !== drawn) {
-          draw(best.image);
+          draw(best.image, best.index);
           drawn = best.index;
         }
         if (drawn !== -1 && store.loaded >= store.firstTier) cv.setAttribute('data-ready', '1');
       }
       if (Math.abs(cur - shownAt) > 0.005) {
         shownAt = cur;
-        const xyz = position(progressOfFrame(cur));
+        const xyz = position(cur <= REST ? Math.min(p, progressOfFrame(cur)) : progressOfFrame(cur));
         xyz.forEach((v, j) => {
           if (dro.current[j]) dro.current[j].textContent = fmt(v);
         });
