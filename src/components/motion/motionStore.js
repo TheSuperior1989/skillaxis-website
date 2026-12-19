@@ -51,6 +51,11 @@ export const getLenis = () => lenis;
 /** Scroll the page to y (px). Eased in full mode, a jump in hold or when asked. */
 export const scrollToY = (y, { immediate = false, duration = 1.2 } = {}) => {
   const jump = immediate || isHold();
-  if (lenis) lenis.scrollTo(y, jump ? { immediate: true, force: true } : { duration, force: true });
-  else window.scrollTo(0, y);
+  if (!lenis) {
+    window.scrollTo(0, y);
+    return;
+  }
+  // Lenis clamps to the page height it last measured; measure again so a page that just grew is not cut short.
+  lenis.resize();
+  lenis.scrollTo(y, jump ? { immediate: true, force: true } : { duration, force: true });
 };

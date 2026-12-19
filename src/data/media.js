@@ -207,3 +207,18 @@ export const electronics = {
   elsEnclosure: png('els_controller_enclosure_render', 'Electronic lead screw controller: touch-screen enclosure, modelled and printed.'),
   balancerParts: png('balancer_printed_parts_render', 'Two-plane balancer: printed frame parts from the design study.'),
 };
+
+// "EVERY AXIS": the scroll film behind the home page hero (components/home/AxisFilm.jsx). 240 still frames per
+// orientation, drawn on a canvas as the visitor scrolls. Until the film build delivers them these are stand-in
+// frames from scripts/make-axis-placeholder.mjs; the real ones replace them by a plain file copy (same names),
+// then an empty public/media/axis/REAL stops the script from ever writing over them.
+export const axis = {
+  frames: 240,
+  desktop: { base: '/media/axis/d/', poster: '/media/axis/poster-d.webp', width: 1600, height: 900 },
+  mobile: { base: '/media/axis/m/', poster: '/media/axis/poster-m.webp', width: 720, height: 1280 },
+};
+
+// The 30-second brand film "EVERY AXIS" (components/home/BrandFilm.jsx). The slot on the home page stays empty
+// until the entry is added here, for example:
+//   everyAxis: { type: 'video', src: '/media/brand/every-axis-16x9.mp4', poster: '/media/brand/every-axis-poster.jpg', caption: '...' },
+export const brand = {};

@@ -1,4 +1,10 @@
 .home-page {
   width: 100%;
-  overflow-x: hidden;
+  /* clip, not hidden: hidden makes a scroll container and the sticky film inside it would not stick */
+  overflow-x: clip;
+}
+
+/* the long button under the timeline wraps on a phone instead of pushing the page wider than the screen */
+@media (max-width: 560px) {
+  .home-timeline .btn { white-space: normal; justify-content: center; }
 }

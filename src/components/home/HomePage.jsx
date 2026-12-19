@@ -1,6 +1,8 @@
 import { Head } from 'vite-react-ssg';
 import { Link } from 'react-router-dom';
 import Hero from './Hero';
+import ProofStrip from './ProofStrip';
+import BrandFilm from './BrandFilm';
 import Showreel from './Showreel';
 import Timeline from '../common/Timeline';
 import ServicesOverview from './ServicesOverview';
@@ -41,8 +43,10 @@ const HomePage = () => (
     </Head>
     <Hero />
     {/* ONE LINE film parked until the client plant clips are cut out (Tiaan, 22 Nov 2026). Restore: import FlagshipFilm and put <FlagshipFilm /> back here. */}
-    <Showreel />
+    <ProofStrip />
+    <BrandFilm />
     <ServicesOverview />
+    <Showreel />
     <FeaturedProjects />
     <section className="sp-section sp-alt home-timeline">
       <div className="container">

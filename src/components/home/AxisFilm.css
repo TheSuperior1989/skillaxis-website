@@ -1,0 +1,361 @@
+/* ============================================================
+   The scroll film hero. Base rules are the page without scripts: a hero over the poster, the panels stacked
+   below it. Under html.js (set before first paint) it becomes the film: a tall section, a sticky screen inside.
+   ============================================================ */
+
+.axis-film {
+  --film-screens: 5;
+  --dro-top: 92px;
+  --progress-bottom: 92px;
+  --panel-bottom: 136px;
+  position: relative;
+  padding: 0;
+  margin-top: -72px; /* the film runs under the fixed navbar, so progress 0 is the top of the page */
+  background: var(--bg-primary);
+}
+
+@media (min-width: 1024px) {
+  .axis-film {
+    --film-screens: 7;
+    --progress-bottom: 104px;
+    --panel-bottom: 150px;
+  }
+}
+
+.axis-sticky { position: relative; }
+
+.axis-stage {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 100svh;
+  overflow: hidden;
+  background: var(--bg-primary);
+}
+
+.axis-poster {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.axis-canvas {
+  display: none;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 0.5s var(--ease-enter);
+}
+
+.axis-canvas[data-ready='1'] { opacity: 1; }
+
+/* legibility: a shade on the left behind the headline, a floor under the panels */
+.axis-shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(7, 8, 15, 0.94) 0%, rgba(7, 8, 15, 0.78) 38%, rgba(7, 8, 15, 0.15) 70%, transparent 100%);
+}
+
+.axis-floor {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg, rgba(7, 8, 15, 0.92) 0%, rgba(7, 8, 15, 0.55) 26%, transparent 52%);
+}
+
+.axis-layer { position: relative; }
+
+.axis-copy {
+  position: relative;
+  z-index: 2;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-top: 112px;
+  padding-bottom: 64px;
+  will-change: transform, opacity;
+}
+
+/* ---------- without scripts: the panels as plain stacked sections ---------- */
+.axis-chrome { display: none; }
+
+.axis-panel {
+  padding: 40px 0;
+  border-top: 1px solid var(--border);
+  background: var(--bg-primary);
+}
+
+.axis-panel-card {
+  max-width: 470px;
+  padding: 22px 24px 20px;
+  background: rgba(11, 13, 24, 0.78);
+  border: 1px solid var(--border-light);
+  border-radius: 4px;
+}
+
+.axis-panel-kicker {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--text-muted);
+  margin-bottom: 10px;
+}
+
+.axis-panel-kicker .readout { color: var(--accent); }
+
+.axis-panel-rule {
+  width: 24px;
+  height: 1px;
+  background: var(--border-light);
+}
+
+.axis-panel-title {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  font-size: clamp(2rem, 4.2vw, 3.1rem);
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--text-primary);
+  margin-bottom: 18px;
+}
+
+.axis-panel-letter {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: 0.62em;
+  letter-spacing: 0;
+  color: var(--accent);
+  transform: translateY(-0.08em);
+}
+
+.axis-panel-links {
+  list-style: none;
+  display: grid;
+  gap: 2px;
+  border-top: 1px solid var(--border);
+}
+
+.axis-panel-links a {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  transition: color 0.25s var(--ease-machine), padding 0.25s var(--ease-machine);
+}
+
+.axis-panel-links a::after {
+  content: '';
+  width: 14px;
+  height: 1px;
+  background: var(--accent);
+  transform: scaleX(0.4);
+  transform-origin: right;
+  transition: transform 0.25s var(--ease-machine);
+}
+
+.axis-panel-links a:hover { color: var(--accent); padding-left: 6px; }
+.axis-panel-links a:hover::after { transform: scaleX(1); }
+
+.axis-team-line {
+  font-size: clamp(2.1rem, 4.6vw, 3.8rem);
+  font-weight: 900;
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+  color: var(--text-primary);
+  max-width: 11.5ch;
+}
+
+.axis-end-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+/* ---------- with scripts: the film ---------- */
+html.js .axis-film { height: calc(var(--film-screens) * 100lvh); }
+
+html.js .axis-sticky {
+  position: sticky;
+  top: 0;
+  height: 100lvh;
+  overflow: hidden;
+}
+
+html.js .axis-stage { inset: 0; height: auto; }
+html.js .axis-canvas { display: block; }
+
+/* everything laid over the film stays inside the part of the screen a phone always shows */
+html.js .axis-layer {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 100svh;
+}
+
+html.js .axis-copy {
+  position: absolute;
+  inset: 0;
+  min-height: 0;
+  padding-top: 96px;
+  padding-bottom: 48px;
+}
+
+html.js .axis-chrome { display: block; }
+
+html.js .axis-panels {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+html.js .axis-panel {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: var(--panel-bottom);
+  padding: 0;
+  border: 0;
+  background: none;
+  opacity: 0;
+  visibility: hidden;
+  transform: translate3d(0, 14px, 0);
+  transition:
+    opacity 0.45s var(--ease-enter),
+    transform 0.45s var(--ease-enter),
+    visibility 0s linear 0.45s;
+}
+
+html.js .axis-panel[data-active='1'] {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  pointer-events: auto;
+  transition-delay: 0s;
+}
+
+html.js .axis-panel-card {
+  background: rgba(8, 9, 27, 0.72);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+/* the position readout, top right */
+.axis-dro {
+  position: absolute;
+  top: var(--dro-top);
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: flex-end;
+  pointer-events: none;
+}
+
+.axis-dro-inner {
+  display: flex;
+  gap: 18px;
+  padding: 7px 12px;
+  font-size: 0.74rem;
+  color: var(--text-primary);
+  background: rgba(8, 9, 27, 0.6);
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+.axis-dro-pair { display: inline-flex; gap: 7px; }
+.axis-dro-k { color: var(--accent); }
+
+/* the progress line: one segment per axis */
+.axis-progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: var(--progress-bottom);
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.4s var(--ease-enter), visibility 0s linear 0.4s;
+}
+
+.axis-chrome[data-on='1'] .axis-progress {
+  opacity: 1;
+  visibility: visible;
+  transition-delay: 0s;
+}
+
+.axis-progress-track {
+  flex: 1;
+  display: flex;
+  gap: 8px;
+}
+
+.axis-seg {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 24px;
+  color: var(--text-muted);
+}
+
+.axis-seg:focus-visible { outline: 1px solid var(--accent); outline-offset: 2px; }
+
+.axis-seg-k {
+  font-size: 0.7rem;
+  transition: color 0.2s var(--ease-machine);
+}
+
+.axis-seg-line {
+  position: relative;
+  flex: 1;
+  height: 2px;
+  background: var(--border-light);
+  overflow: hidden;
+  transition: height 0.2s var(--ease-machine);
+}
+
+.axis-seg-fill {
+  position: absolute;
+  inset: 0;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+.axis-seg:hover .axis-seg-line,
+.axis-seg[aria-current='step'] .axis-seg-line { height: 4px; }
+.axis-seg:hover .axis-seg-k,
+.axis-seg[aria-current='step'] .axis-seg-k { color: var(--accent); }
+
+.axis-skip {
+  flex-shrink: 0;
+  color: var(--text-secondary);
+}
+
+.axis-skip:hover { color: var(--text-primary); }
+
+@media (max-width: 1023px) {
+  /* on phones and tablets the readout waits until the headline has gone */
+  .axis-dro { opacity: 0; transition: opacity 0.4s var(--ease-enter); }
+  .axis-chrome[data-on='1'] .axis-dro { opacity: 1; }
+}
+
+@media (max-width: 640px) {
+  .axis-dro-inner { gap: 12px; font-size: 0.7rem; }
+  html.js .axis-panel-card { max-width: none; padding: 18px 18px 14px; }
+  .axis-panel-title { font-size: 2.2rem; margin-bottom: 12px; }
+  .axis-panel-links a { padding: 7px 0; font-size: 0.9rem; }
+  .axis-end-buttons { flex-direction: column; }
+  .axis-end-buttons .btn { justify-content: center; }
+  .axis-progress { gap: 14px; }
+}
