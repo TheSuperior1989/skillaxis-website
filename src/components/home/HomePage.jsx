@@ -48,9 +48,8 @@ const HomePage = () => (
     <ServicesOverview />
     <hr className="hairline" />
     <Showreel />
-    <hr className="hairline" />
+    {/* this section has its own top and bottom borders, so no hairlines around it */}
     <FeaturedProjects />
-    <hr className="hairline" />
     <section className="sp-section sp-alt home-timeline">
       <div className="container">
         <SectionHeader tag="How it works" title="From a WhatsApp photo to a finished job" subtitle="Six stages, each with a fixed price, a check and a handover. The full version shows what you get, what we need and when you pay." />
