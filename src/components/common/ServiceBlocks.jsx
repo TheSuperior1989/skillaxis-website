@@ -3,14 +3,15 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faWhatsapp } from '@fortawesome/free-brands-svg-icons';
 import { faCheck } from '@fortawesome/free-solid-svg-icons';
 import { waLink, trackLead } from '../../data/contact';
+import Reveal from '../motion/Reveal';
 import '../cnc-conversions/CNCConversionsPage.css';
 import './ServiceBlocks.css';
 
 export const PageHero = ({ tag, title, intro, meta = [], service, waMessage, primaryLabel = 'Get a Fixed-Price Quote' }) => (
   <section className="sp-hero sb-hero">
-    <div className="sb-hero-glow" aria-hidden="true" />
-    <div className="container sb-hero-inner">
-      <span className="page-hero-tag">{tag}</span>
+    <div className="sb-hero-glow sheet-grid" aria-hidden="true" />
+    <Reveal className="container sb-hero-inner">
+      <span className="page-hero-tag axis-label">{tag}</span>
       <h1>{title}</h1>
       <p>{intro}</p>
       <div className="sp-hero-actions">
@@ -28,16 +29,17 @@ export const PageHero = ({ tag, title, intro, meta = [], service, waMessage, pri
           ))}
         </ul>
       )}
-    </div>
+      <span className="sb-hero-ticks ticks" aria-hidden="true" />
+    </Reveal>
   </section>
 );
 
 export const SectionHeader = ({ tag, title, subtitle }) => (
-  <div className="section-header">
+  <Reveal className="section-header">
     <span className="section-tag">{tag}</span>
     <h2 className="section-title">{title}</h2>
     {subtitle && <p className="section-subtitle">{subtitle}</p>}
-  </div>
+  </Reveal>
 );
 
 export const PainGrid = ({ tag = 'Sound familiar?', title, items, alt = false }) => (
@@ -164,11 +166,13 @@ export const FaqSection = ({ faqs, alt = true }) => (
     <div className="container">
       <SectionHeader tag="Questions" title="Straight answers" />
       <div className="faq-list">
-        {faqs.map((faq) => (
-          <details key={faq.q} className="faq-item sb-faq">
-            <summary><h3>{faq.q}</h3></summary>
-            <p>{faq.a}</p>
-          </details>
+        {faqs.map((faq, i) => (
+          <Reveal key={faq.q} delay={Math.min(i, 5) * 70}>
+            <details className="faq-item sb-faq">
+              <summary><h3>{faq.q}</h3></summary>
+              <p>{faq.a}</p>
+            </details>
+          </Reveal>
         ))}
       </div>
     </div>

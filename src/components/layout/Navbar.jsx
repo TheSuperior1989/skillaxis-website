@@ -2,7 +2,9 @@ import { useState, useEffect, useRef } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faBars, faTimes, faChevronDown } from '@fortawesome/free-solid-svg-icons';
-import skillAxisLogo from '../../assets/skillaxis-logo.svg';
+import LogoAnimated from '../common/LogoAnimated';
+import { getLenis } from '../motion/motionStore';
+import { useMotionMode } from '../motion/useMotionMode';
 import './Navbar.css';
 
 const services = [
@@ -27,15 +29,17 @@ const Navbar = () => {
   const location = useLocation();
   const dropdownRef = useRef(null);
 
-  const toggleMenu = () => {
-    setIsOpen(prev => {
-      document.body.style.overflow = !prev ? 'hidden' : 'unset';
-      return !prev;
-    });
-  };
+  const toggleMenu = () => setIsOpen(prev => !prev);
+
+  // The open phone menu holds the page still: the body stops scrolling and so does the smooth scroller.
+  useEffect(() => {
+    document.body.style.overflow = isOpen ? 'hidden' : 'unset';
+    const lenis = getLenis();
+    if (lenis) (isOpen ? lenis.stop() : lenis.start());
+  }, [isOpen]);
 
   useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 40);
+    const handleScroll = () => setScrolled(window.scrollY > 24);
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
@@ -43,7 +47,6 @@ const Navbar = () => {
   useEffect(() => {
     setIsOpen(false);
     setServicesOpen(false);
-    document.body.style.overflow = 'unset';
   }, [location]);
 
   useEffect(() => {
@@ -61,19 +64,20 @@ const Navbar = () => {
   }, []);
 
   const isServiceActive = services.some(s => location.pathname === s.path);
+  const motionMode = useMotionMode();
 
   return (
     <nav className={`navbar ${scrolled ? 'scrolled' : ''}`}>
       <div className="navbar-container">
         <Link to="/" className="navbar-logo">
-          <img src={skillAxisLogo} alt="SkillAxis Dynamics" className="logo-image" width="97" height="36" />
+          <LogoAnimated tone="dark" play={motionMode === 'hold' ? 'none' : 'once'} className="logo-image" />
         </Link>
 
         <button type="button" className="menu-icon" onClick={toggleMenu} aria-label="Toggle menu" aria-expanded={isOpen}>
           <FontAwesomeIcon icon={isOpen ? faTimes : faBars} />
         </button>
 
-        <ul className={isOpen ? 'nav-menu active' : 'nav-menu'}>
+        <ul className={isOpen ? 'nav-menu active' : 'nav-menu'} data-lenis-prevent>
           <li className="nav-item">
             <Link to="/" className={location.pathname === '/' ? 'nav-link active' : 'nav-link'}>
               Home

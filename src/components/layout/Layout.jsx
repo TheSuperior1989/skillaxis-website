@@ -4,11 +4,15 @@ import { Head } from 'vite-react-ssg';
 import Navbar from './Navbar';
 import Footer from './Footer';
 import StickyWhatsApp from '../common/StickyWhatsApp';
+import MotionProvider from '../motion/MotionProvider';
+import ReadoutBar from '../motion/ReadoutBar';
+import { scrollToY } from '../motion/motionStore';
 import './Layout.css';
 
 const ScrollRestorer = () => {
   const { pathname } = useLocation();
-  useEffect(() => { window.scrollTo(0, 0); }, [pathname]);
+  // Through Lenis, so its own position does not pull the page back to where the last page was.
+  useEffect(() => { scrollToY(0, { immediate: true }); }, [pathname]);
   return null;
 };
 
@@ -17,7 +21,7 @@ const orgSchema = {
   '@type': ['Organization', 'LocalBusiness'],
   name: 'SkillAxis Dynamics',
   url: 'https://www.skillaxisdynamics.co.za',
-  logo: 'https://www.skillaxisdynamics.co.za/skillaxis-favicon.svg',
+  logo: 'https://www.skillaxisdynamics.co.za/skillaxis-logo-1024.png',
   image: 'https://www.skillaxisdynamics.co.za/og/skillaxis-og.jpg',
   legalName: 'SkillAxis Dynamics (Pty) Ltd',
   description:
@@ -44,15 +48,18 @@ const Layout = () => (
     <Head>
       <script type="application/ld+json">{JSON.stringify(orgSchema)}</script>
     </Head>
-    <ScrollRestorer />
-    <div className="layout">
-      <Navbar />
-      <main className="main-content">
-        <Outlet />
-      </main>
-      <Footer />
-      <StickyWhatsApp />
-    </div>
+    <MotionProvider>
+      <ScrollRestorer />
+      <div className="layout">
+        <Navbar />
+        <main className="main-content">
+          <Outlet />
+        </main>
+        <Footer />
+        <StickyWhatsApp />
+        <ReadoutBar />
+      </div>
+    </MotionProvider>
   </>
 );
 

@@ -5,21 +5,49 @@
   padding-top: 128px;
 }
 
+/* the drawing sheet behind every service page hero: a faint grid, a glow top right, fading out downward */
 .sb-hero-glow {
   position: absolute;
   inset: 0;
-  background:
-    radial-gradient(ellipse 60% 70% at 85% 10%, rgba(0, 212, 255, 0.12), transparent 60%),
-    linear-gradient(var(--border) 1px, transparent 1px),
-    linear-gradient(90deg, var(--border) 1px, transparent 1px);
-  background-size: auto, 48px 48px, 48px 48px;
-  mask-image: linear-gradient(to bottom, black 40%, transparent);
-  -webkit-mask-image: linear-gradient(to bottom, black 40%, transparent);
-  opacity: 0.55;
+  background-color: transparent;
+  mask-image: linear-gradient(to bottom, black 45%, transparent);
+  -webkit-mask-image: linear-gradient(to bottom, black 45%, transparent);
   pointer-events: none;
 }
 
+.sb-hero-glow::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 60% 70% at 85% 10%, rgba(0, 212, 255, 0.12), transparent 60%);
+}
+
 .sb-hero-inner { position: relative; z-index: 1; }
+
+.sb-hero .page-hero-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.sb-hero .page-hero-tag::before {
+  content: '';
+  width: 24px;
+  height: 1px;
+  background: var(--accent);
+}
+
+/* registration marks on the corners of the hero block, from 1024 px */
+.sb-hero .sb-hero-ticks {
+  display: none;
+  position: absolute;
+  inset: -28px -24px -20px;
+  pointer-events: none;
+}
+
+@media (min-width: 1024px) {
+  .sb-hero .sb-hero-ticks { display: block; }
+}
 
 .sb-meta {
   list-style: none;

@@ -1,5 +1,5 @@
 /* ============================================================
-   SKILLAXIS DYNAMICS — Global Component Styles
+   SKILLAXIS DYNAMICS - Global Component Styles
    ============================================================ */
 
 /* ── Buttons ───────────────────────────────────────────────── */
@@ -72,8 +72,9 @@ section { padding: 80px 0; }
 
 .section-tag {
   display: inline-block;
-  font-size: 0.72rem;
-  font-weight: 700;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--accent);
@@ -336,3 +337,75 @@ section { padding: 80px 0; }
   .cta-buttons { flex-direction: column; align-items: center; }
   .pricing-highlight { padding: 28px 20px; }
 }
+
+/* ── Technical surface: the lettering and marks of a drawing sheet ───────── */
+
+/* Mono figures for positions and counts: fixed-width digits, slashed zero */
+.readout {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums slashed-zero;
+  font-feature-settings: 'tnum' 1, 'zero' 1;
+  letter-spacing: 0.02em;
+}
+
+/* Small mono label, as lettered on a drawing */
+.axis-label {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+/* Faint 48 px drawing grid */
+.sheet-grid {
+  background-image:
+    linear-gradient(to right, rgba(165, 173, 194, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(165, 173, 194, 0.055) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* Registration marks on two corners of a panel */
+.ticks { position: relative; }
+.ticks::before,
+.ticks::after {
+  content: '';
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-color: var(--accent);
+  border-style: solid;
+  pointer-events: none;
+}
+.ticks::before { top: -1px; left: -1px; border-width: 1px 0 0 1px; }
+.ticks::after { bottom: -1px; right: -1px; border-width: 0 1px 1px 0; }
+
+/* Hairline between sections: bright in the middle, gone at the ends */
+.hairline {
+  display: block;
+  height: 1px;
+  border: 0;
+  margin: 0;
+  background: linear-gradient(90deg, transparent, var(--border-light) 18%, rgba(0, 212, 255, 0.45) 50%, var(--border-light) 82%, transparent);
+}
+
+/* A mono section label: index number, rule, name */
+.sec-label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+  color: var(--text-muted);
+}
+.sec-label .readout { color: var(--accent); }
+.sec-label::before {
+  content: '';
+  width: 28px;
+  height: 1px;
+  background: var(--border-light);
+  order: 1;
+}
+.sec-label > :last-child { order: 2; }
+.section-header .sec-label { justify-content: center; }

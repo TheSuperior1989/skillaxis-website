@@ -1,0 +1,174 @@
+/* Reveal: hidden only once scripts run (html.js is set before first paint), never in the prerendered page */
+[data-reveal] {
+  transition:
+    opacity 0.7s var(--ease-enter),
+    transform 0.7s var(--ease-enter);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+html.js [data-reveal]:not([data-reveal='in']) {
+  opacity: 0;
+  transform: translate3d(0, 18px, 0);
+}
+
+/* Hold: nothing moves by itself, every state change is instant */
+html[data-motion='hold'] [data-reveal] {
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+html[data-motion='hold'] *,
+html[data-motion='hold'] *::before,
+html[data-motion='hold'] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  transition-delay: 0ms !important;
+}
+
+/* Hold: the logo shows finished, it does not draw itself */
+html[data-motion='hold'] .sxl-logo * { animation: none !important; }
+
+/* Counter: an invisible copy of the final figure holds the width */
+.counter {
+  display: inline-grid;
+  font-variant-numeric: tabular-nums;
+}
+.counter > span { grid-area: 1 / 1; }
+.counter-size { visibility: hidden; }
+
+/* Motion switch */
+.motion-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 26px;
+  padding: 0 10px;
+  border: 1px solid var(--border-light);
+  border-radius: 4px;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  transition: border-color 0.2s var(--ease-machine), color 0.2s var(--ease-machine);
+}
+.motion-switch:hover { border-color: var(--accent); color: var(--text-primary); }
+.motion-switch:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.motion-switch-on { color: var(--accent); }
+.motion-switch-off { color: #ffb347; }
+.motion-switch-lamp {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 8px rgba(0, 212, 255, 0.7);
+}
+.motion-switch-lamp[data-hold='1'] { background: #ffb347; box-shadow: none; }
+
+/* Tilt: the child turns toward the pointer (TiltCard.jsx sets the angles) */
+.tilt {
+  height: 100%;
+  perspective: 900px;
+}
+.tilt > * {
+  transform: rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+  transition: transform 0.35s var(--ease-machine);
+}
+
+/* Border beam: a short bright arc runs round the border on hover */
+@property --beam-angle {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+
+.beam { position: relative; }
+.beam::after {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  padding: 1px;
+  border-radius: inherit;
+  background: conic-gradient(from var(--beam-angle), transparent 0deg, transparent 290deg, rgba(0, 212, 255, 0.9) 340deg, transparent 360deg);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  opacity: 0;
+  transition: opacity 0.3s var(--ease-machine);
+  pointer-events: none;
+}
+.beam:hover::after,
+.beam:focus-visible::after {
+  opacity: 1;
+  animation: beam-run 2.6s linear infinite;
+}
+@keyframes beam-run {
+  to { --beam-angle: 360deg; }
+}
+
+/* Marquee: a slow endless row; pauses under the pointer, stops in hold */
+.marquee {
+  overflow: hidden;
+  -webkit-mask: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  mask: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-run 46s linear infinite;
+}
+.marquee:hover .marquee-track { animation-play-state: paused; }
+@keyframes marquee-run {
+  to { transform: translate3d(-50%, 0, 0); }
+}
+html[data-motion='hold'] .marquee-track { animation: none !important; }
+
+/* ReadoutBar: fixed at the bottom left from 1024 px; steps aside while the home film is on screen */
+.readout-bar { display: none; }
+@media (min-width: 1024px) {
+  .readout-bar {
+    position: fixed;
+    left: 20px;
+    bottom: 18px;
+    z-index: 90;
+    display: block;
+    padding: 6px 8px 0 12px;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    background: rgba(7, 8, 15, 0.82);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    transition: opacity 0.35s var(--ease-machine), transform 0.35s var(--ease-machine);
+  }
+  .readout-bar[data-away='1'] {
+    opacity: 0;
+    transform: translateY(8px);
+    pointer-events: none;
+  }
+  .readout-bar-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-size: 0.68rem;
+    color: var(--text-secondary);
+    font-variant-numeric: tabular-nums;
+  }
+  .readout-bar-row b { color: var(--accent); font-weight: 600; }
+  .readout-bar-switch { height: 22px; margin-left: 2px; }
+  .readout-bar-line {
+    display: block;
+    height: 1px;
+    margin: 6px -8px 0 -12px;
+    background: var(--border);
+    overflow: hidden;
+  }
+  .readout-bar-line > span {
+    display: block;
+    height: 100%;
+    background: var(--accent);
+    transform: scaleX(0);
+    transform-origin: left center;
+  }
+}
