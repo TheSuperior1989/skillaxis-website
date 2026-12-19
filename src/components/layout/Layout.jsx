@@ -5,6 +5,7 @@ import Navbar from './Navbar';
 import Footer from './Footer';
 import StickyWhatsApp from '../common/StickyWhatsApp';
 import MotionProvider from '../motion/MotionProvider';
+import ReadoutBar from '../motion/ReadoutBar';
 import { scrollToY } from '../motion/motionStore';
 import './Layout.css';
 
@@ -56,6 +57,7 @@ const Layout = () => (
         </main>
         <Footer />
         <StickyWhatsApp />
+        <ReadoutBar />
       </div>
     </MotionProvider>
   </>

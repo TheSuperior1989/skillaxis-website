@@ -121,3 +121,51 @@ html[data-motion='hold'] *::after {
   to { transform: translate3d(-50%, 0, 0); }
 }
 html[data-motion='hold'] .marquee-track { animation: none !important; }
+
+/* ReadoutBar: fixed at the bottom left from 1024 px; steps aside while the home film is on screen */
+.readout-bar { display: none; }
+@media (min-width: 1024px) {
+  .readout-bar {
+    position: fixed;
+    left: 20px;
+    bottom: 18px;
+    z-index: 90;
+    display: block;
+    padding: 6px 8px 0 12px;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    background: rgba(7, 8, 15, 0.82);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    transition: opacity 0.35s var(--ease-machine), transform 0.35s var(--ease-machine);
+  }
+  .readout-bar[data-away='1'] {
+    opacity: 0;
+    transform: translateY(8px);
+    pointer-events: none;
+  }
+  .readout-bar-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-size: 0.68rem;
+    color: var(--text-secondary);
+    font-variant-numeric: tabular-nums;
+  }
+  .readout-bar-row b { color: var(--accent); font-weight: 600; }
+  .readout-bar-switch { height: 22px; margin-left: 2px; }
+  .readout-bar-line {
+    display: block;
+    height: 1px;
+    margin: 6px -8px 0 -12px;
+    background: var(--border);
+    overflow: hidden;
+  }
+  .readout-bar-line > span {
+    display: block;
+    height: 100%;
+    background: var(--accent);
+    transform: scaleX(0);
+    transform-origin: left center;
+  }
+}

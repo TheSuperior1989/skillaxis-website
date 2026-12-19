@@ -3,6 +3,7 @@ import { Link, useLocation } from 'react-router-dom';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faBars, faTimes, faChevronDown } from '@fortawesome/free-solid-svg-icons';
 import skillAxisLogo from '../../assets/skillaxis-logo.svg';
+import { getLenis } from '../motion/motionStore';
 import './Navbar.css';
 
 const services = [
@@ -27,15 +28,17 @@ const Navbar = () => {
   const location = useLocation();
   const dropdownRef = useRef(null);
 
-  const toggleMenu = () => {
-    setIsOpen(prev => {
-      document.body.style.overflow = !prev ? 'hidden' : 'unset';
-      return !prev;
-    });
-  };
+  const toggleMenu = () => setIsOpen(prev => !prev);
+
+  // The open phone menu holds the page still: the body stops scrolling and so does the smooth scroller.
+  useEffect(() => {
+    document.body.style.overflow = isOpen ? 'hidden' : 'unset';
+    const lenis = getLenis();
+    if (lenis) (isOpen ? lenis.stop() : lenis.start());
+  }, [isOpen]);
 
   useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 40);
+    const handleScroll = () => setScrolled(window.scrollY > 24);
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
@@ -43,7 +46,6 @@ const Navbar = () => {
   useEffect(() => {
     setIsOpen(false);
     setServicesOpen(false);
-    document.body.style.overflow = 'unset';
   }, [location]);
 
   useEffect(() => {
@@ -73,7 +75,7 @@ const Navbar = () => {
           <FontAwesomeIcon icon={isOpen ? faTimes : faBars} />
         </button>
 
-        <ul className={isOpen ? 'nav-menu active' : 'nav-menu'}>
+        <ul className={isOpen ? 'nav-menu active' : 'nav-menu'} data-lenis-prevent>
           <li className="nav-item">
             <Link to="/" className={location.pathname === '/' ? 'nav-link active' : 'nav-link'}>
               Home
