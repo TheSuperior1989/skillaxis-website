@@ -1,22 +1,14 @@
 import { useEffect, useRef, useState } from 'react';
+import { useMotionMode } from '../motion/useMotionMode';
 import './Media.css';
 
 // Muted, looping, lazily-started video. Starts when it scrolls into view and
-// pauses when it leaves, so a page with several loops stays light. Respects
-// prefers-reduced-motion by showing the poster only.
+// pauses when it leaves, so a page with several loops stays light. In motion
+// hold (the switch in the readout bar and footer) it shows the poster only.
 export const VideoLoop = ({ src, poster, label, className = '', ratio = '16 / 9', cover = true }) => {
   const ref = useRef(null);
   const [active, setActive] = useState(false);
-  const [reduced, setReduced] = useState(false);
-
-  useEffect(() => {
-    if (typeof window === 'undefined') return undefined;
-    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
-    setReduced(mq.matches);
-    const onChange = (e) => setReduced(e.matches);
-    mq.addEventListener('change', onChange);
-    return () => mq.removeEventListener('change', onChange);
-  }, []);
+  const reduced = useMotionMode() === 'hold';
 
   useEffect(() => {
     const el = ref.current;

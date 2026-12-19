@@ -1,0 +1,65 @@
+/* Reveal: hidden only once scripts run (html.js is set before first paint), never in the prerendered page */
+[data-reveal] {
+  transition:
+    opacity 0.7s var(--ease-enter),
+    transform 0.7s var(--ease-enter);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+html.js [data-reveal]:not([data-reveal='in']) {
+  opacity: 0;
+  transform: translate3d(0, 18px, 0);
+}
+
+/* Hold: nothing moves by itself, every state change is instant */
+html[data-motion='hold'] [data-reveal] {
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+html[data-motion='hold'] *,
+html[data-motion='hold'] *::before,
+html[data-motion='hold'] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  transition-delay: 0ms !important;
+}
+
+/* Counter: an invisible copy of the final figure holds the width */
+.counter {
+  display: inline-grid;
+  font-variant-numeric: tabular-nums;
+}
+.counter > span { grid-area: 1 / 1; }
+.counter-size { visibility: hidden; }
+
+/* Motion switch */
+.motion-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 26px;
+  padding: 0 10px;
+  border: 1px solid var(--border-light);
+  border-radius: 4px;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  transition: border-color 0.2s var(--ease-machine), color 0.2s var(--ease-machine);
+}
+.motion-switch:hover { border-color: var(--accent); color: var(--text-primary); }
+.motion-switch:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.motion-switch-on { color: var(--accent); }
+.motion-switch-off { color: #ffb347; }
+.motion-switch-lamp {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 8px rgba(0, 212, 255, 0.7);
+}
+.motion-switch-lamp[data-hold='1'] { background: #ffb347; box-shadow: none; }
