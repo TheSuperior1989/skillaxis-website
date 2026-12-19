@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { VideoLoop, MediaFigure } from '../common/Media';
 import { packs, software, motorarmour, bloomforge, toolchanger, zd30 } from '../../data/media';
+import Reveal from '../motion/Reveal';
 import './Showreel.css';
 
 // What the work looks like: short muted loops and stills from real jobs, each linked to
@@ -18,16 +19,17 @@ const reel = [
 const Showreel = () => (
   <section className="showreel" id="showreel">
     <div className="container">
-      <div className="section-header">
+      <Reveal className="section-header">
         <span className="section-tag">What the work looks like</span>
         <h2 className="section-title">Real models, real films, real machines</h2>
         <p className="section-subtitle">
           Everything here comes from our own 3D models, films and photographs of real jobs. Clients are never named; the work speaks.
         </p>
-      </div>
+      </Reveal>
       <div className="reel-grid">
-        {reel.map((r) => (
-          <Link key={r.title} to={r.to} className={`reel-item${r.span === 2 ? ' reel-item--wide' : ''}`}>
+        {reel.map((r, i) => (
+          <Reveal key={r.title} delay={(i % 3) * 90} className="reel-cell">
+          <Link to={r.to} className={`reel-item${r.span === 2 ? ' reel-item--wide' : ''}`}>
             {r.media.type === 'video'
               ? <VideoLoop src={r.media.src} poster={r.media.poster} className="reel-media" ratio={r.media.ratio || '16 / 9'} />
               : <MediaFigure src={r.media.src} srcSmall={r.media.srcSmall} alt={r.media.caption} className="reel-media" ratio="16 / 9" />}
@@ -37,6 +39,7 @@ const Showreel = () => (
               <span className="reel-link">See the service →</span>
             </div>
           </Link>
+          </Reveal>
         ))}
       </div>
     </div>

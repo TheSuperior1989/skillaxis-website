@@ -12,6 +12,8 @@ import {
   faMagnifyingGlassChart,
 } from '@fortawesome/free-solid-svg-icons';
 import { WEBSITE_AUDIT_PRICE } from '../../data/pricing';
+import Reveal from '../motion/Reveal';
+import TiltCard from '../motion/TiltCard';
 import './ServicesOverview.css';
 
 const services = [
@@ -128,36 +130,63 @@ const services = [
   },
 ];
 
+// The same cards, grouped on the three axes of the brand. Their titles, texts, prices and links stay as they are.
+const byId = Object.fromEntries(services.map((x) => [x.id, x]));
+const groups = [
+  { letter: 'X', verb: 'MAKE', ids: ['design-pack', 'plant', 'capacity', 'cad', 'machinery', 'cnc'] },
+  { letter: 'Y', verb: 'RUN', ids: ['workshop', 'automation', 'motorarmour'] },
+  { letter: 'Z', verb: 'GROW', ids: ['web', 'ads', 'website-audit'] },
+];
+
+const ServiceCard = ({ service }) => (
+  <TiltCard>
+    <Link to={service.link} className={`service-card beam${service.featured ? ' service-card--featured' : ''}`}>
+      <div className="service-card-top">
+        <div className="service-icon-wrap">
+          <FontAwesomeIcon icon={service.icon} />
+        </div>
+        {service.featured && <span className="service-badge">Proven offer</span>}
+      </div>
+      <p className="service-problem">{service.problem}</p>
+      <h3 className="service-card-title">{service.title}</h3>
+      <p className="service-card-desc">{service.description}</p>
+      <div className="service-card-foot">
+        <span className="service-price">{service.price}</span>
+        <span className="service-card-link">Details →</span>
+      </div>
+    </Link>
+  </TiltCard>
+);
+
 const ServicesOverview = () => (
   <section className="services-overview" id="services">
     <div className="container">
-      <div className="section-header">
-        <span className="section-tag">Start with your problem</span>
-        <h2 className="section-title">What do you need fixed?</h2>
+      <Reveal className="section-header">
+        <span className="section-tag">One team on every axis</span>
+        <h2 className="section-title">What do you need made, run or grown?</h2>
         <p className="section-subtitle">
           Pick the line that sounds like your week. Every service has a starting price on the page, and every job gets a fixed price in writing.
         </p>
-      </div>
+      </Reveal>
 
-      <div className="services-grid">
-        {services.map((service) => (
-          <Link key={service.id} to={service.link} className={`service-card${service.featured ? ' service-card--featured' : ''}`}>
-            <div className="service-card-top">
-              <div className="service-icon-wrap">
-                <FontAwesomeIcon icon={service.icon} />
-              </div>
-              {service.featured && <span className="service-badge">Proven offer</span>}
+      {groups.map((g) => (
+        <div key={g.letter} className="axis-group">
+          <div className="axis-group-head">
+            <div className="axis-group-sticky">
+              <span className="axis-group-letter readout" aria-hidden="true">{g.letter}</span>
+              <span className="axis-label">{g.letter} {g.verb}</span>
+              <span className="axis-group-count readout">{String(g.ids.length).padStart(2, '0')}</span>
             </div>
-            <p className="service-problem">{service.problem}</p>
-            <h3 className="service-card-title">{service.title}</h3>
-            <p className="service-card-desc">{service.description}</p>
-            <div className="service-card-foot">
-              <span className="service-price">{service.price}</span>
-              <span className="service-card-link">Details →</span>
-            </div>
-          </Link>
-        ))}
-      </div>
+          </div>
+          <div className="services-grid">
+            {g.ids.map((id, i) => (
+              <Reveal key={id} delay={(i % 2) * 90 + 40}>
+                <ServiceCard service={byId[id]} />
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      ))}
     </div>
   </section>
 );

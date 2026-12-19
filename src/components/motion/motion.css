@@ -63,3 +63,61 @@ html[data-motion='hold'] *::after {
   box-shadow: 0 0 8px rgba(0, 212, 255, 0.7);
 }
 .motion-switch-lamp[data-hold='1'] { background: #ffb347; box-shadow: none; }
+
+/* Tilt: the child turns toward the pointer (TiltCard.jsx sets the angles) */
+.tilt {
+  height: 100%;
+  perspective: 900px;
+}
+.tilt > * {
+  transform: rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+  transition: transform 0.35s var(--ease-machine);
+}
+
+/* Border beam: a short bright arc runs round the border on hover */
+@property --beam-angle {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+
+.beam { position: relative; }
+.beam::after {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  padding: 1px;
+  border-radius: inherit;
+  background: conic-gradient(from var(--beam-angle), transparent 0deg, transparent 290deg, rgba(0, 212, 255, 0.9) 340deg, transparent 360deg);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  opacity: 0;
+  transition: opacity 0.3s var(--ease-machine);
+  pointer-events: none;
+}
+.beam:hover::after,
+.beam:focus-visible::after {
+  opacity: 1;
+  animation: beam-run 2.6s linear infinite;
+}
+@keyframes beam-run {
+  to { --beam-angle: 360deg; }
+}
+
+/* Marquee: a slow endless row; pauses under the pointer, stops in hold */
+.marquee {
+  overflow: hidden;
+  -webkit-mask: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  mask: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-run 46s linear infinite;
+}
+.marquee:hover .marquee-track { animation-play-state: paused; }
+@keyframes marquee-run {
+  to { transform: translate3d(-50%, 0, 0); }
+}
+html[data-motion='hold'] .marquee-track { animation: none !important; }

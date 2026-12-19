@@ -1,5 +1,6 @@
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faUserCog, faFileSignature, faTools, faFolderOpen } from '@fortawesome/free-solid-svg-icons';
+import Reveal from '../motion/Reveal';
 import './WhyUs.css';
 
 const reasons = [
@@ -42,25 +43,25 @@ const sectors = [
 const WhyUs = () => (
   <section className="why-us" id="why">
     <div className="container">
-      <div className="section-header">
+      <Reveal className="section-header">
         <span className="section-tag">Why SkillAxis</span>
         <h2 className="section-title">One team for the whole chain</h2>
         <p className="section-subtitle">
           Most firms do one piece and hand the rest to someone else. We cover design, drawings, machining, controls and software, so nothing gets lost between suppliers.
         </p>
-      </div>
+      </Reveal>
 
       <div className="why-grid">
-        {reasons.map((r) => (
-          <div key={r.title} className="why-card">
+        {reasons.map((r, i) => (
+          <Reveal key={r.title} className="why-card" delay={i * 90}>
             <div className="why-icon"><FontAwesomeIcon icon={r.icon} /></div>
             <h3>{r.title}</h3>
             <p>{r.text}</p>
-          </div>
+          </Reveal>
         ))}
       </div>
 
-      <div className="clients-band">
+      <Reveal className="clients-band">
         <div className="clients-col">
           <span className="clients-label">Systems we built, in use right now at</span>
           <ul className="clients-names">
@@ -69,11 +70,19 @@ const WhyUs = () => (
         </div>
         <div className="clients-col">
           <span className="clients-label">Industries we have worked in</span>
-          <ul className="clients-sectors">
-            {sectors.map((s) => <li key={s}>{s}</li>)}
-          </ul>
+          {/* a slow marquee: the list twice in one row, the copy hidden from screen readers */}
+          <div className="marquee">
+            <div className="marquee-track">
+              <ul className="clients-sectors">
+                {sectors.map((s) => <li key={s}>{s}</li>)}
+              </ul>
+              <ul className="clients-sectors" aria-hidden="true">
+                {sectors.map((s) => <li key={s}>{s}</li>)}
+              </ul>
+            </div>
+          </div>
         </div>
-      </div>
+      </Reveal>
     </div>
   </section>
 );

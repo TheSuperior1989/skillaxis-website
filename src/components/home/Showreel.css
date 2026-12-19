@@ -55,3 +55,6 @@
   .reel-grid { grid-template-columns: 1fr; }
   .reel-item--wide { grid-column: span 1; }
 }
+
+.reel-cell { display: flex; min-width: 0; }
+.reel-cell > .reel-item { flex: 1; }

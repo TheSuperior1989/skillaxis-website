@@ -99,3 +99,12 @@
   .why-grid { grid-template-columns: 1fr; }
   .clients-band { padding: 22px 18px; }
 }
+
+/* the sector list runs as a slow marquee in one row */
+.clients-band .marquee { margin: 0 -4px; }
+.clients-band .marquee .clients-sectors {
+  flex-wrap: nowrap;
+  padding-right: 8px;
+}
+.clients-band .marquee .clients-sectors li { white-space: nowrap; }
+.clients-band > div { min-width: 0; }

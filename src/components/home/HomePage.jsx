@@ -46,8 +46,11 @@ const HomePage = () => (
     <ProofStrip />
     <BrandFilm />
     <ServicesOverview />
+    <hr className="hairline" />
     <Showreel />
+    <hr className="hairline" />
     <FeaturedProjects />
+    <hr className="hairline" />
     <section className="sp-section sp-alt home-timeline">
       <div className="container">
         <SectionHeader tag="How it works" title="From a WhatsApp photo to a finished job" subtitle="Six stages, each with a fixed price, a check and a handover. The full version shows what you get, what we need and when you pay." />
@@ -57,8 +60,11 @@ const HomePage = () => (
         </div>
       </div>
     </section>
+    <hr className="hairline" />
     <WhyUs />
+    <hr className="hairline" />
     <FaqSection faqs={faqs} alt={false} />
+    <hr className="hairline" />
     <ContactCTA />
   </div>
 );
