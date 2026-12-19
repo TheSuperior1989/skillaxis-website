@@ -1,5 +1,5 @@
 /* ============================================================
-   SKILLAXIS DYNAMICS — Dark Industrial Theme
+   SKILLAXIS DYNAMICS - Dark Industrial Theme
    ============================================================ */
 
 /* Stand-in for Inter while the web font downloads: Arial scaled to Inter's widths and line height, so the
@@ -13,27 +13,47 @@
   line-gap-override: 0%;
 }
 
+/* The same for the mono readouts: Consolas scaled to JetBrains Mono's advance, so figures keep their width. */
+@font-face {
+  font-family: 'JetBrains Mono Fallback';
+  src: local('Consolas'), local('Menlo'), local('DejaVu Sans Mono');
+  size-adjust: 109%;
+  ascent-override: 93%;
+  descent-override: 25%;
+  line-gap-override: 0%;
+}
+
 :root {
-  /* Backgrounds */
-  --bg-primary:   #080808;
-  --bg-secondary: #111111;
-  --bg-card:      #161616;
-  --bg-elevated:  #1c1c1c;
+  /* Backgrounds: the ink of the logo */
+  --bg-primary:   #07080f;
+  --bg-secondary: #0b0d18;
+  --bg-card:      #10132a;
+  --bg-elevated:  #161a33;
+  --ink:          #08091b;
 
   /* Borders */
-  --border:       #242424;
-  --border-light: #2e2e2e;
+  --border:       #1f2440;
+  --border-light: #2a3052;
 
   /* Accent colors */
   --accent:       #00d4ff;
   --accent-dim:   rgba(0, 212, 255, 0.12);
   --cta:          #ff6b35;
   --cta-hover:    #e55a25;
+  --steel:        #8c8d90;
 
-  /* Text */
-  --text-primary:   #f0f0f0;
-  --text-secondary: #9ca3af;
-  --text-muted:     #6b7280;
+  /* Text. Muted is #7a83a0, not the brand sheet's #6f7892: that one falls under 4.5:1 on the card and footer
+     backgrounds (4.16 and 4.40). This one passes on all four backgrounds. */
+  --text-primary:   #eef1f6;
+  --text-secondary: #a5adc2;
+  --text-muted:     #7a83a0;
+
+  /* Type */
+  --font-mono: 'JetBrains Mono', 'JetBrains Mono Fallback', ui-monospace, 'Cascadia Mono', Consolas, monospace;
+
+  /* Motion: a machine axis accelerates and settles, it never bounces */
+  --ease-machine: cubic-bezier(.2, 0, 0, 1);
+  --ease-enter:   cubic-bezier(0, 0, .2, 1);
 
   /* Status */
   --success: #10b981;
@@ -56,7 +76,7 @@
   box-sizing: border-box;
 }
 
-html { scroll-behavior: smooth; }
+/* No scroll-behavior: smooth here: smooth scrolling is Lenis (components/motion/MotionProvider.jsx). */
 
 body {
   background-color: var(--bg-primary);

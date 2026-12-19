@@ -6,12 +6,24 @@
     <link rel="alternate icon" href="/skillaxis-favicon.svg" />
     <link rel="mask-icon" href="/skillaxis-favicon.svg" color="#00d4ff" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#080808" />
+    <meta name="theme-color" content="#07080f" />
 
-    <!-- Inter font -->
+    <!-- Before first paint: mark that scripts run (reveals and the scroll film switch on only then, so the page
+         reads in full without JavaScript) and set the motion mode. Default is "full" whatever the device asks;
+         a visitor can hold it with the switch in the readout bar or the footer (components/motion). -->
+    <script>
+      (function () {
+        var d = document.documentElement, m = 'full';
+        d.className += (d.className ? ' ' : '') + 'js';
+        try { if (localStorage.getItem('sx-motion') === 'hold') m = 'hold'; } catch (e) {}
+        d.setAttribute('data-motion', m);
+      })();
+    </script>
+
+    <!-- Inter, and JetBrains Mono for the readouts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
 
     <!-- Title, description, robots and canonical are set per page by components/common/SEO.jsx -->
     <meta name="language" content="English" />
