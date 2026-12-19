@@ -9,7 +9,7 @@
 //
 // The real frames replace these by a plain file copy into the same folders. Once they are in, put an empty
 // file named REAL in public/media/axis/ and this script refuses to run, so it can never overwrite them.
-// Needs ffmpeg with libwebp on the PATH.
+// Needs a webp video encoder on the PATH (see the spawn call below).
 
 import { spawn } from 'node:child_process';
 import { existsSync, mkdirSync, copyFileSync } from 'node:fs';
@@ -35,7 +35,7 @@ const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const ease = (t) => 1 - (1 - clamp(t)) ** 3;
 const seg = (f, a, b) => clamp((f - a) / (b - a));
 
-// Frame shares of each beat. They follow the beat ranges of the film on the page (components/home/axisBeats.js)
+// Frame shares of each beat. They follow the beat ranges of the film on the page (AXES, TEAM and END in src/components/home/AxisFilm.jsx)
 // once the hold at the start and the end is taken off.
 const PH = { x: [0.05, 0.27], y: [0.28, 0.5], z: [0.51, 0.73], team: [0.74, 0.86], trace: [0.87, 1] };
 
@@ -214,7 +214,7 @@ function render(set, w, h, layout) {
       join(dir, '%03d.webp'),
     ], { stdio: ['pipe', 'inherit', 'inherit'] });
     ff.on('error', reject);
-    ff.on('close', (code) => (code === 0 ? resolve() : reject(new Error(`ffmpeg exited ${code}`))));
+    ff.on('close', (code) => (code === 0 ? resolve() : reject(new Error(`encoder exited ${code}`))));
     const cv = canvas(w, h);
     let i = 0;
     const next = () => {
