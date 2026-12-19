@@ -209,16 +209,21 @@ export const electronics = {
 };
 
 // "EVERY AXIS": the scroll film behind the home page hero (components/home/AxisFilm.jsx). 240 still frames per
-// orientation, drawn on a canvas as the visitor scrolls. Until the film build delivers them these are stand-in
-// frames from scripts/make-axis-placeholder.mjs; the real ones replace them by a plain file copy (same names),
-// then an empty public/media/axis/REAL stops the script from ever writing over them.
+// orientation, drawn on a canvas as the visitor scrolls. These are the real film frames; the empty file
+// public/media/axis/REAL stops scripts/make-axis-placeholder.mjs from ever writing stand-ins over them.
 export const axis = {
   frames: 240,
   desktop: { base: '/media/axis/d/', poster: '/media/axis/poster-d.webp', width: 1600, height: 900 },
   mobile: { base: '/media/axis/m/', poster: '/media/axis/poster-m.webp', width: 720, height: 1280 },
 };
 
-// The 30-second brand film "EVERY AXIS" (components/home/BrandFilm.jsx). The slot on the home page stays empty
-// until the entry is added here, for example:
-//   everyAxis: { type: 'video', src: '/media/brand/every-axis-16x9.mp4', poster: '/media/brand/every-axis-poster.jpg', caption: '...' },
-export const brand = {};
+// The 30-second brand film "EVERY AXIS" (components/home/BrandFilm.jsx). Remove the entry and the slot on the
+// home page shows nothing.
+export const brand = {
+  everyAxis: {
+    type: 'video',
+    src: '/media/brand/every-axis-16x9.mp4',
+    poster: '/media/brand/every-axis-poster.jpg',
+    caption: 'EVERY AXIS: make it, run it, grow it. The SkillAxis Dynamics brand film, 30 seconds.',
+  },
+};
