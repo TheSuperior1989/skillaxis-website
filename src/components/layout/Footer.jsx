@@ -4,6 +4,7 @@ import { faFacebook, faWhatsapp } from '@fortawesome/free-brands-svg-icons';
 import { waLink } from '../../data/contact';
 import { faMapMarkerAlt, faPhone, faEnvelope } from '@fortawesome/free-solid-svg-icons';
 import MotionSwitch from '../motion/MotionSwitch';
+import skillAxisLogo from '../../assets/skillaxis-logo.svg';
 import './Footer.css';
 
 const Footer = () => {
@@ -14,6 +15,7 @@ const Footer = () => {
       <div className="footer-inner">
         <div className="container footer-grid">
         <div className="footer-brand">
+          <img src={skillAxisLogo} alt="" className="footer-logo" width="130" height="48" loading="lazy" />
           <h3 className="footer-name">SkillAxis Dynamics</h3>
           <p className="footer-sign">One team on every axis.</p>
           <p className="footer-tagline">

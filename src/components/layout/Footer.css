@@ -166,3 +166,10 @@
   justify-content: center;
   gap: 12px 24px;
 }
+
+.footer-logo {
+  display: block;
+  width: 130px;
+  height: auto;
+  margin-bottom: 16px;
+}

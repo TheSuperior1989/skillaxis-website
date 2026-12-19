@@ -21,7 +21,7 @@ const orgSchema = {
   '@type': ['Organization', 'LocalBusiness'],
   name: 'SkillAxis Dynamics',
   url: 'https://www.skillaxisdynamics.co.za',
-  logo: 'https://www.skillaxisdynamics.co.za/skillaxis-favicon.svg',
+  logo: 'https://www.skillaxisdynamics.co.za/skillaxis-logo-1024.png',
   image: 'https://www.skillaxisdynamics.co.za/og/skillaxis-og.jpg',
   legalName: 'SkillAxis Dynamics (Pty) Ltd',
   description:
