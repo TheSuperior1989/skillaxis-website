@@ -66,6 +66,8 @@
 .logo-image {
   height: 50px;
   width: auto;
+  aspect-ratio: 1690 / 624;
+  display: block;
 }
 
 .logo-text {
@@ -259,9 +261,4 @@
   }
 }
 
-/* the logo fades in once when the site first opens (the navbar stays mounted across pages) */
-html.js .navbar-logo .logo-image { animation: logo-in 0.6s var(--ease-enter) 0.05s both; }
-@keyframes logo-in {
-  from { opacity: 0; transform: translateX(-6px); }
-  to { opacity: 1; transform: none; }
-}
+/* the logo draws itself once when the site first opens (the navbar stays mounted across pages): LogoAnimated */

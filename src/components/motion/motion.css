@@ -26,6 +26,9 @@ html[data-motion='hold'] *::after {
   transition-delay: 0ms !important;
 }
 
+/* Hold: the logo shows finished, it does not draw itself */
+html[data-motion='hold'] .sxl-logo * { animation: none !important; }
+
 /* Counter: an invisible copy of the final figure holds the width */
 .counter {
   display: inline-grid;

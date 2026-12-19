@@ -2,8 +2,9 @@ import { useState, useEffect, useRef } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faBars, faTimes, faChevronDown } from '@fortawesome/free-solid-svg-icons';
-import skillAxisLogo from '../../assets/skillaxis-logo.svg';
+import LogoAnimated from '../common/LogoAnimated';
 import { getLenis } from '../motion/motionStore';
+import { useMotionMode } from '../motion/useMotionMode';
 import './Navbar.css';
 
 const services = [
@@ -63,12 +64,13 @@ const Navbar = () => {
   }, []);
 
   const isServiceActive = services.some(s => location.pathname === s.path);
+  const motionMode = useMotionMode();
 
   return (
     <nav className={`navbar ${scrolled ? 'scrolled' : ''}`}>
       <div className="navbar-container">
         <Link to="/" className="navbar-logo">
-          <img src={skillAxisLogo} alt="SkillAxis Dynamics" className="logo-image" width="135" height="50" />
+          <LogoAnimated tone="dark" play={motionMode === 'hold' ? 'none' : 'once'} className="logo-image" />
         </Link>
 
         <button type="button" className="menu-icon" onClick={toggleMenu} aria-label="Toggle menu" aria-expanded={isOpen}>
